@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ak Flash AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .upgrade-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upgrade-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .mode-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .chat-area {
+            height: 500px;
+            overflow-y: auto;
+            padding: 30px;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .chat-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-area::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 4px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .message.bot {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .suggestion-chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .chip {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .chip:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .input-area {
+            padding: 20px 30px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 12px 20px;
+            border-radius: 24px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .input-container:focus-within {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .tools-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            transition: all 0.3s;
+        }
+
+        .tools-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #userInput {
+            flex: 1;
+            border: none;
+            background: none;
+            font-size: 16px;
+            outline: none;
+            color: #333;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 18px;
+            border: 1px solid #e0e0e0;
+            width: fit-content;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .generated-image {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-label {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">⚡</div>
+                <div class="brand-name">Ak Flash</div>
+            </div>
+            <button class="upgrade-btn">⭐ Upgrade to Premium</button>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="chat">💬 Chat</button>
+            <button class="mode-btn" data-mode="image">🎨 Image Generator</button>
+            <button class="mode-btn" data-mode="code">💻 Code Assistant</button>
+            <button class="mode-btn" data-mode="deep-search">🔍 Deep Search</button>
+            <button class="mode-btn" data-mode="translate">🌐 Translate</button>
+            <button class="mode-btn" data-mode="summarize">📝 Summarize</button>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+            <div class="welcome-screen">
+                <div class="welcome-icon">⚡</div>
+                <div class="welcome-title">Hello! I'm Ak Flash</div>
+                <div class="welcome-subtitle">Your intelligent AI assistant for everything</div>
+                <div class="suggestion-chips">
+                    <div class="chip" onclick="sendSuggestion('Tell me a joke')">Tell me a joke 😄</div>
+                    <div class="chip" onclick="sendSuggestion('Explain quantum physics')">Explain quantum physics 🔬</div>
+                    <div class="chip" onclick="sendSuggestion('Generate a beautiful sunset image')">Generate image 🎨</div>
+                    <div class="chip" onclick="sendSuggestion('Help me code a website')">Help me code 💻</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-container">
+                <button class="tools-btn" title="Tools">🛠️</button>
+                <input type="text" id="userInput" placeholder="Ask Ak Flash anything..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">Send ⚡</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'chat';
+        let chatHistory = [];
+
+        // Mode selection
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentMode = this.getAttribute('data-mode');
+                updatePlaceholder();
+            });
+        });
+
+        function updatePlaceholder() {
+            const input = document.getElementById('userInput');
+            const placeholders = {
+                'chat': 'Ask Ak Flash anything...',
+                'image': 'Describe the image you want to generate...',
+                'code': 'Describe the code you need help with...',
+                'deep-search': 'Enter your deep search query...',
+                'translate': 'Enter text to translate...',
+                'summarize': 'Paste text to summarize...'
+            };
+            input.placeholder = placeholders[currentMode];
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendSuggestion(text) {
+            document.getElementById('userInput').value = text;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Clear welcome screen if present
+            const chatArea = document.getElementById('chatArea');
+            const welcomeScreen = chatArea.querySelector('.welcome-screen');
+            if (welcomeScreen) {
+                welcomeScreen.remove();
+            }
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Simulate AI response based on mode
+            setTimeout(() => {
+                hideTypingIndicator();
+                generateResponse(message);
+            }, 1500);
+        }
+
+        function addMessage(text, sender) {
+            const chatArea = document.getElementById('chatArea');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.innerHTML = text;
+            
+            messageDiv.appendChild(contentDiv);
+            chatArea.appendChild(messageDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const chatArea = document.getElementById('chatArea');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.innerHTML = `
+                <div class="typing-indicator active">
+                    <div class="typing-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            `;
+            typingDiv.id = 'typingIndicator';
+            chatArea.appendChild(typingDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        function generateResponse(userMessage) {
+            let response = '';
+            const lower = userMessage.toLowerCase();
+
+            switch(currentMode) {
+                case 'chat':
+                    if (lower.includes('joke')) {
+                        response = "Why don't scientists trust atoms? Because they make up everything! 😄";
+                    } else if (lower.includes('quantum')) {
+                        response = "Quantum physics is the study of matter and energy at the smallest scales. It describes how particles can exist in multiple states simultaneously (superposition) and can be instantaneously connected regardless of distance (entanglement). It's weird, wonderful, and the foundation of modern technology! ⚛️";
+                    } else if (lower.includes('hello') || lower.includes('hi')) {
+                        response = "Hello! I'm Ak Flash, your AI assistant! How can I help you today? ⚡";
+                    } else {
+                        response = `I understand you said: "${userMessage}". I'm here to help with conversations, answer questions, and assist with various tasks. What would you like to know more about?`;
+                    }
+                    break;
+
+                case 'image':
+                    response = `<div class="feature-label">🎨 IMAGE GENERATOR</div>
+                               <p>Creating image: "${userMessage}"</p>
+                               <img src="https://picsum.photos/400/300?random=${Date.now()}" class="generated-image" alt="Generated Image">
+                               <p style="margin-top: 10px; font-size: 14px; color: #666;">✨ Image generated successfully! This is a placeholder - in a real implementation, this would use DALL-E, Midjourney, or Stable Diffusion APIs.</p>`;
+                    break;
+
+                case 'code':
+                    response = `<div class="feature-label">💻 CODE ASSISTANT</div>
+                               <p>Here's a code example for your request:</p>
+                               <pre style="background: #f4f4f4; padding: 15px; border-radius: 8px; overflow-x: auto; margin-top: 10px;">
+function exampleFunction() {
+    // Based on: ${userMessage}
+    console.log("This is a code example");
+    return "Code generated by Ak Flash ⚡";
+}</pre>
+                               <p style="margin-top: 10px;">I can help you with HTML, CSS, JavaScript, Python, and more! Just describe what you need.</p>`;
+                    break;
+
+                case 'deep-search':
+                    response = `<div class="feature-label">🔍 DEEP SEARCH</div>
+                               <p><strong>Search Results for: "${userMessage}"</strong></p>
+                               <div style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+                                   <p><strong>📌 Top Result:</strong> Found comprehensive information about "${userMessage}"</p>
+                                   <p style="margin-top: 8px; font-size: 14px;">This deep search feature would integrate with search engines and databases to provide detailed, accurate information from multiple sources.</p>
+                                   <p style="margin-top: 8px; font-size: 14px; color: #667eea;">🔗 Sources checked: Academic papers, news articles, verified databases</p>
+                               </div>`;
+                    break;
+
+                case 'translate':
+                    response = `<div class="feature-label">🌐 TRANSLATOR</div>
+                               <p><strong>Original:</strong> ${userMessage}</p>
+                               <p style="margin-top: 10px;"><strong>Translated (Spanish):</strong> [Translation would appear here]</p>
+                               <p style="margin-top: 10px; font-size: 14px; color: #666;">💡 Tip: Specify target language for accurate translation. Supports 100+ languages!</p>`;
+                    break;
+
+                case 'summarize':
+                    response = `<div class="feature-label">📝 SUMMARIZER</div>
+                               <p><strong>Summary:</strong></p>
+                               <div style="margin-top: 10px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+                                   The text discusses: "${userMessage}". Key points have been extracted and condensed into this brief summary, maintaining the essential information while reducing length by approximately 70%.
+                               </div>
+                               <p style="margin-top: 10px; font-size: 14px; color: #666;">✅ Summary complete! Original length: ~${userMessage.length} characters</p>`;
+                    break;
+            }
+
+            addMessage(response, 'bot');
+        }
+
+        // Initialize
+        updatePlaceholder();
+    </script>
+</body>
+</html>
